@@ -1,14 +1,16 @@
-# пример запуска скрипта docker compose -f docker-compose.prod.yml -p nextjs-prod up
+# Прод-окружение: multi-stage build (см. docker/prod/Dockerfile.prod) + standalone-сервер Next.js.
+# Пример запуска: docker compose -f docker-compose.prod.yml -p nextjs-prod up
+# (или npm run docker:prod)
 
 services:
   nextjs-prod:
     build:
-      context: .
+      context: . # корень репозитория передаётся как build context (см. .dockerignore)
       dockerfile: ./docker/prod/Dockerfile.prod
     container_name: prod-mod
-    restart: always
+    restart: always # автоматический перезапуск контейнера при падении или после reboot хоста
     ports:
-      - '3000:3000'
+      - '3000:3000' # хост:контейнер — должен совпадать с EXPOSE/ENV PORT в Dockerfile.prod
     environment:
       - NODE_ENV=production
     healthcheck:
@@ -16,4 +18,4 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 40s
+      start_period: 40s # даём Next.js время подняться перед первой проверкой

@@ -1,3 +1,7 @@
+# Файлы и папки, которые НЕ отправляются в Docker build context.
+# Уменьшает размер контекста (быстрее сборка) и не даёт секретам/лишним файлам
+# попасть в образ через `COPY . .` в Dockerfile.
+
 # Dependencies
 node_modules
 npm-debug.log*
@@ -27,11 +31,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Local env files
-.env*.local
-.env.development.local
-.env.test.local
-.env.production.local
+# Env files — секреты не должны попадать в слои образа; конфигурация передаётся
+# через `environment:` в docker-compose*.yml, а не через .env-файлы в образе
+.env*
+!.env.example
 
 # Vercel
 .vercel

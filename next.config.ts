@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Standalone-сборка для Docker: минимальный runtime без повторной установки node_modules
+  output: 'standalone',
+
   // Оптимизация изображений
   images: {
     formats: ['image/avif', 'image/webp'],

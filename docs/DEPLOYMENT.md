@@ -2,9 +2,12 @@
 
 Это руководство описывает процесс развертывания Next.js приложения в различных средах.
 
+> Подробный разбор устройства Docker-конфигурации (зачем два Dockerfile, что такое
+> standalone-сборка, зачем non-root пользователь и т.д.) — см. [DOCKER.md](./DOCKER.md).
+
 ## Требования
 
-- **Node.js** v22.17.1 или выше (Docker-образы собираются на Node 23, см. `docker/dev/Dockerfile.dev` и `docker/prod/Dockerfile.prod`)
+- **Node.js** v22.17.1 или выше (Docker-образы собираются на Node 22 LTS, см. `docker/dev/Dockerfile.dev` и `docker/prod/Dockerfile.prod`)
 - **Docker** и **Docker Compose** (для контейнеризованного развертывания)
 - **Nginx** (опционально, для reverse proxy)
 
