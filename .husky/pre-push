@@ -1,15 +1,12 @@
-#!/usr/bin/env sh
-# . "$(dirname -- "$0")/_/husky.sh"
-
-# echo "🚀 Running pre-push checks..."
+echo "🚀 Running pre-push checks..."
 
 # # 1. Проверка типов TypeScript
 # echo "🔍 Type checking..."
-# npm run type-check
+npm run type-check
 
 # # 2. Линтинг всего проекта
 # echo "📝 Linting..."
-# npm run lint:check
+npm run lint
 
 # # 3. Запуск всех тестов
 # echo "🧪 Running tests..."
@@ -19,4 +16,4 @@
 # echo "🏗️ Building project..."
 # npm run build
 
-# echo "✅ All pre-push checks passed! Ready to push."
+echo "✅ All pre-push checks passed! Ready to push."
