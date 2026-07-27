@@ -25,7 +25,7 @@
 
 Используется:
 
-- **Nextjs** v15.5.2
+- **Nextjs** v16.2.11
 - **zustand** - для хранения состояний
 - **TypeScript**
 
@@ -35,10 +35,10 @@
 
    ```bash
    # HTTPS
-   git clone https://gitflic.ru/project/watchtime24/next-app.git
+   git clone https://github.com/Jigglypuff26/next-app.git
 
    # или SSH
-   git clone git@gitflic.ru:watchtime24/next-app.git
+   git clone git@github.com:Jigglypuff26/next-app.git
    ```
 
 2. Установить зависимости:

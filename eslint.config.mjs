@@ -1,10 +1,12 @@
 import js from '@eslint/js';
+import globals from 'globals';
 import typescriptEslint from '@typescript-eslint/eslint-plugin';
 import typescriptParser from '@typescript-eslint/parser';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import prettier from 'eslint-plugin-prettier';
+import prettierConfig from 'eslint-config-prettier';
 import unusedImports from 'eslint-plugin-unused-imports';
 
 export default [
@@ -27,6 +29,9 @@ export default [
       'docker/**',
       'nginx/**',
       'bash.scripts/**',
+      'next-env.d.ts',
+      '*.tsbuildinfo',
+      '.vercel/**',
     ],
   },
 
@@ -43,24 +48,13 @@ export default [
         },
       },
       globals: {
-        // React
+        // Полный набор браузерных и Node.js глобалов (DOM-типы вроде
+        // HTMLDivElement/MouseEvent, таймеры и т.д.) вместо неполного
+        // самодельного списка, который не поспевал за использованием DOM API
+        ...globals.browser,
+        ...globals.node,
         React: 'readonly',
         JSX: 'readonly',
-        // Browser APIs
-        window: 'readonly',
-        document: 'readonly',
-        navigator: 'readonly',
-        localStorage: 'readonly',
-        sessionStorage: 'readonly',
-        console: 'readonly',
-        // Node.js
-        process: 'readonly',
-        global: 'readonly',
-        module: 'readonly',
-        require: 'readonly',
-        __dirname: 'readonly',
-        __filename: 'readonly',
-        Buffer: 'readonly',
       },
     },
     plugins: {
@@ -81,6 +75,9 @@ export default [
       'prettier/prettier': 'error',
 
       // TypeScript rules
+      // Отключено в пользу @typescript-eslint/no-unused-vars (тоже off) и unused-imports/*,
+      // чтобы не дублировать одни и те же ошибки двумя разными правилами
+      'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
@@ -175,4 +172,8 @@ export default [
       'no-html-link-for-pages': 'off', // Next.js handles this
     },
   },
+
+  // Отключает стилистические правила ESLint, конфликтующие с Prettier.
+  // Должен идти последним, чтобы переопределить всё, что было выше.
+  prettierConfig,
 ];
