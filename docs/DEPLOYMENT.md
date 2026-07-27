@@ -4,7 +4,7 @@
 
 ## Требования
 
-- **Node.js** v22.17.1 или выше
+- **Node.js** v22.17.1 или выше (Docker-образы собираются на Node 23, см. `docker/dev/Dockerfile.dev` и `docker/prod/Dockerfile.prod`)
 - **Docker** и **Docker Compose** (для контейнеризованного развертывания)
 - **Nginx** (опционально, для reverse proxy)
 

@@ -31,4 +31,6 @@ export type ResizeStartData = {
   y: number;
   width: number;
   height: number;
+  posX: number;
+  posY: number;
 };

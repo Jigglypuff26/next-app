@@ -1,0 +1,15 @@
+# Нормализуем окончания строк в LF независимо от локальной настройки core.autocrlf,
+# чтобы не конфликтовать с endOfLine: "lf" в .prettierrc.json
+* text=auto eol=lf
+
+# Бинарные файлы не трогаем
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary

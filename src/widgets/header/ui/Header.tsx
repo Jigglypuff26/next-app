@@ -8,7 +8,6 @@ import Image from 'next/image';
 
 import { LogoIcon } from '@/assets/icons';
 import { COMPANY } from '@/shared/config';
-import { ThemeToggle } from '@/features/theme-toggle';
 
 import classes from './header.module.css';
 

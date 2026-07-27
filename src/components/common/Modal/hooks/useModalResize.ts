@@ -61,7 +61,18 @@ export const useModalResize = ({
         Math.min(maxHeight, resizeStartRef.current.height + deltaY)
       );
 
+      // Модальное окно центрируется через flexbox, поэтому рост width/height
+      // без коррекции position растягивает окно в обе стороны одновременно.
+      // Компенсируем это смещением на половину прироста размера, чтобы
+      // верхний левый угол оставался на месте, а росла только правая/нижняя сторона.
+      const widthDelta = newWidth - resizeStartRef.current.width;
+      const heightDelta = newHeight - resizeStartRef.current.height;
+
       setModalDimensions({ width: newWidth, height: newHeight });
+      setPosition({
+        x: resizeStartRef.current.posX + widthDelta / 2,
+        y: resizeStartRef.current.posY + heightDelta / 2,
+      });
     };
 
     const handleMouseUp = (e?: MouseEvent) => {
@@ -102,6 +113,8 @@ export const useModalResize = ({
         y: e.clientY,
         width: rect.width,
         height: rect.height,
+        posX: position.x,
+        posY: position.y,
       };
       setIsResizing(true);
     }
