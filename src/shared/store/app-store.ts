@@ -31,7 +31,7 @@ const useAppStore = create<IAppStoreTypes>()(
       name: APP_LOCAL_STORAGE_NAME, // имя хранилища
       storage: createJSONStorage(() => localStorage), // Указываем с каким хранилищем работаем
       partialize: (state) => ({
-        theme: state.version,
+        version: state.version,
       }), // в поле partialize указываем что будет хранится в локал localStorage
     })
   )

@@ -12,9 +12,9 @@ npx lint-staged
 echo "⚡ Type checking..."
 npm run type-check -- --noEmit
 
-# # 3. Запуск тестов для измененных файлов
-# echo "🧪 Running tests..."
-# npm test -- --passWithNoTests --findRelatedTests --bail
+# 3. Запуск тестов для измененных файлов
+echo "🧪 Running tests..."
+npm test -- --passWithNoTests --changed --bail 1
 
 # # 4. Проверка сборки (опционально, если быстро)
 # echo "🏗️ Checking build..."
