@@ -8,9 +8,9 @@ npm run type-check
 # echo "📝 Linting..."
 npm run lint
 
-# # 3. Запуск всех тестов
-# echo "🧪 Running tests..."
-# npm test
+# 3. Запуск всех тестов
+echo "🧪 Running tests..."
+npm test
 
 # # 4. Проверка сборки
 # echo "🏗️ Building project..."
