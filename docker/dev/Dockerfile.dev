@@ -1,13 +1,22 @@
-FROM node:23-alpine
+# 1. Node 22 (LTS) Alpine — единственная стадия, т.к. для разработки
+#    не нужен многоэтапный build (код монтируется volume'ом из compose)
+FROM node:22-alpine
 
+# 2. Рабочий каталог внутри контейнера
 WORKDIR /app
 
+# 3. Отдельное копирование манифеста зависимостей для кэширования слоя npm ci
 COPY package*.json ./
 
+# 4. Установка всех зависимостей, включая devDependencies (нужны для next dev, eslint и т.д.)
 RUN npm ci
 
+# 5. Копирование исходного кода (в реальности перекрывается volume'ом из docker-compose.dev.yml,
+#    но нужно для сборки образа как такового, например при первом запуске без volume)
 COPY . .
 
+# 6. Порт dev-сервера Next.js (см. package.json -> scripts.docker-dev)
 EXPOSE 4000
 
+# 7. Запуск next dev с Turbopack на порту 4000
 CMD ["npm", "run", "docker-dev"]

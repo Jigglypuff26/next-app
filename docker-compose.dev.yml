@@ -1,22 +1,27 @@
-# пример запуска скрипта docker compose -f docker-compose.dev.yml -p nextjs-dev up
+# Dev-окружение с hot reload.
+# Пример запуска: docker compose -f docker-compose.dev.yml -p nextjs-dev up
+# (или npm run docker:dev)
 
 services:
   nextjs-dev:
     build:
-      context: .
+      context: . # корень репозитория передаётся как build context (см. .dockerignore)
       dockerfile: ./docker/dev/Dockerfile.dev
     container_name: dev-mod
     ports:
-      - '4000:4000'
+      - '4000:4000' # хост:контейнер — должен совпадать с EXPOSE в Dockerfile.dev и скриптом docker-dev
     volumes:
-      - ./:/app
-      - /app/node_modules
+      - ./:/app # монтируем исходники с хоста — правки на хосте сразу видны в контейнере
+      - /app/node_modules # анонимный volume поверх node_modules контейнера,
+        # чтобы node_modules с хоста (Windows/другая ОС) не перетирали
+        # уже установленные внутри контейнера бинарные зависимости
     environment:
       - NODE_ENV=development
-      - WATCHPACK_POLLING=true
+      - WATCHPACK_POLLING=true # опрос файловой системы вместо inotify — нужно для
+        # надёжного отслеживания изменений при монтировании volume (особенно на Windows/WSL)
     healthcheck:
       test: ['CMD-SHELL', 'wget --no-verbose --tries=1 --spider http://localhost:4000 || exit 1']
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 40s
+      start_period: 40s # даём Next.js время подняться перед первой проверкой

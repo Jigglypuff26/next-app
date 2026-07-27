@@ -1,5 +1,5 @@
-# 1. Использование node 23 Alpine в качестве основы для сборки
-FROM node:23-alpine AS builder
+# 1. Использование node 22 (LTS) Alpine в качестве основы для сборки
+FROM node:22-alpine AS builder
 
 # 2. Создание и установка рабочего каталога
 WORKDIR /app-prod
@@ -13,39 +13,34 @@ RUN npm ci
 # 5. Копирование исходного кода
 COPY . .
 
-# 6. Сборка Next.js приложения
+# 6. Сборка Next.js приложения (output: 'standalone' в next.config.ts)
 RUN npm run build
 
-# 7. Использование node 23 Alpine для запуска приложения
-FROM node:23-alpine AS runner
+# 7. Использование node 22 (LTS) Alpine для запуска приложения
+FROM node:22-alpine AS runner
 
 # 8. Создание non-root пользователя для безопасности
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# 9. Установка рабочего каталога 
+# 9. Установка рабочего каталога
 WORKDIR /app-prod
 
-# 10. Копирование package.json для установки зависимостей
-COPY --from=builder /app-prod/package*.json ./
-
-# 11. Установка только продуктовых зависимостей (как root)
-RUN npm ci --omit=dev && npm cache clean --force
-
-# 12. Копирование необходимых файлов
-COPY --from=builder --chown=nextjs:nodejs /app-prod/.next ./.next
+# 10. Копирование статики и standalone-сборки (уже содержит только нужные node_modules)
 COPY --from=builder --chown=nextjs:nodejs /app-prod/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app-prod/next.config.ts ./
-# next-env.d.ts не нужен в production, Next.js работает без него
+COPY --from=builder --chown=nextjs:nodejs /app-prod/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app-prod/.next/static ./.next/static
 
-# 13. Изменение владельца всей директории на nextjs для корректной работы
-RUN chown -R nextjs:nodejs /app-prod
-
-# 14. Использование порта для запуска приложения
+# 11. Использование порта для запуска приложения
 EXPOSE 3000
 
-# 15. Переключение на non-root пользователя
+# 12. Переключение на non-root пользователя
 USER nextjs
 
-# 16. Запуск Next.js приложения
-CMD ["npm", "start"]
+# 13. Standalone-сервер слушает PORT/HOSTNAME из env (по умолчанию 3000/localhost) —
+#     0.0.0.0 обязателен, иначе порт не будет проброшен наружу из контейнера
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+
+# 14. Запуск standalone-сервера напрямую через node (npm/npx не нужны и не установлены в runner)
+CMD ["node", "server.js"]
