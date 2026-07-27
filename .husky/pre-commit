@@ -1,19 +1,16 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
 echo "🔍 Running Running Running..."
 
 # Фикс по .prettierrc
-# echo "⚡🔧 Prettier Fix..."
-# npm run format
+echo "⚡🔧 Prettier Fix..."
+npm run format
 
 # # 1. Проверка форматирования и линтинга через lint-staged
-# echo "📝 Formatting and linting..."
-# npx lint-staged
+echo "📝 Formatting and linting..."
+npx lint-staged
 
 # # 2. Проверка типов TypeScript
-# echo "⚡ Type checking..."
-# npm run type-check -- --noEmit
+echo "⚡ Type checking..."
+npm run type-check -- --noEmit
 
 # # 3. Запуск тестов для измененных файлов
 # echo "🧪 Running tests..."

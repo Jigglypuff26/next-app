@@ -20,6 +20,7 @@
     "docker:prod:bg": "docker compose -f docker-compose.prod.yml -p nextjs-prod up -d",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run format:check"
