@@ -37,7 +37,7 @@ export default [
 
   // TypeScript and React configuration
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: ['**/*.{js,jsx,ts,tsx,mts}'],
     languageOptions: {
       parser: typescriptParser,
       parserOptions: {
