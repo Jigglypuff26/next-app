@@ -20,7 +20,7 @@ services:
       - WATCHPACK_POLLING=true # опрос файловой системы вместо inotify — нужно для
         # надёжного отслеживания изменений при монтировании volume (особенно на Windows/WSL)
     healthcheck:
-      test: ['CMD-SHELL', 'wget --no-verbose --tries=1 --spider http://localhost:4000 || exit 1']
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:4000/api/health']
       interval: 30s
       timeout: 10s
       retries: 3
