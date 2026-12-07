@@ -1,6 +1,5 @@
 # Dev-окружение с hot reload.
-# Пример запуска: docker compose -f docker-compose.dev.yml -p nextjs-dev up
-# (или npm run docker:dev)
+# Запуск: npm run docker:dev (пересобирает образ и обновляет тома при пересоздании контейнера).
 
 services:
   nextjs-dev:
@@ -15,6 +14,7 @@ services:
       - /app/node_modules # анонимный volume поверх node_modules контейнера,
         # чтобы node_modules с хоста (Windows/другая ОС) не перетирали
         # уже установленные внутри контейнера бинарные зависимости
+      - /app/.next # отдельный кэш Turbopack для Linux-контейнера
     environment:
       - NODE_ENV=development
       - WATCHPACK_POLLING=true # опрос файловой системы вместо inotify — нужно для
